@@ -1,12 +1,16 @@
-name: "CI Security Checks"
+name: CI Security Checks
 on:
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
-  actionlint:
+  check-ci:
     runs-on: ubuntu-latest
+    name: Check CI security
     steps:
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd #v6
+      - uses: actions/checkout@v6.0.2
         with:
           persist-credentials: false
       - name: Authenticate through github app ghactionci
@@ -16,6 +20,9 @@ jobs:
           app-id: ${{ secrets.PASSCULTURE_GITHUB_ACTION_APP_ID }}
           private-key: ${{ secrets.PASSCULTURE_GITHUB_ACTION_APP_PRIVATE_KEY }}
           owner: ${{ github.repository_owner }}
+          permission-contents: read
+          repositories: |
+            passdirector
       - name: Configure Github
         run: git config --global url."https://oauth2:${GITHUB_TOKEN}@github.com/".insteadOf "https://github.com/"
         env:
