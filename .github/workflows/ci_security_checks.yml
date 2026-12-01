@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     name: Check CI security
     steps:
-      - uses: actions/checkout@v6.0.2
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
       - name: Authenticate through github app ghactionci
@@ -32,7 +32,7 @@ jobs:
           github_token: ${{ steps.github-token.outputs.token }}
         env:
           GITHUB_TOKEN: ${{ steps.github-token.outputs.token }}
-      - run: mise use -g pipx:pass-culture/passdirector@POC-add-ci-security-check
+      - run: mise use -g pipx:pass-culture/passdirector@v0.10.1
       - run: mise use -g zizmor
       - run: mise use -g 'github:pass-culture/actionlint[github_attestations=false]@0.4.0'
       - run: passdirector checks ci
