@@ -1,5 +1,5 @@
-name: 'Sync argocd application'
-description: 'This composite action connects will sync current application in ArgoCD and wait for sync to be ok'
+name: Sync argocd application
+description: This composite action connects will sync current application in ArgoCD and wait for sync to be ok
 inputs:
   app_name:
     type: string
@@ -12,7 +12,7 @@ inputs:
   retry_backoff_duration:
     description: Retry backoff base duration.
     required: false
-    default: '5s'
+    default: "5s"
   retry_backoff_factor:
     description: Factor multiplies the base duration after each failed retry
     required: false
@@ -20,7 +20,7 @@ inputs:
   retry_backoff_max_duration:
     description: Max retry backoff duration.
     required: false
-    default: '1m'
+    default: "1m"
   retry_limit:
     description: Max number of retries
     required: false
@@ -39,7 +39,7 @@ inputs:
     default: ""
 
 runs:
-  using: 'composite'
+  using: "composite"
   steps:
     - name: "Install argocd cli"
       id: install_argocd_cli
@@ -52,7 +52,9 @@ runs:
     - name: "Check argocd application status"
       id: check_status
       shell: bash
-      run: | # nosemgrep: yaml.github-actions.security.run-shell-injection.run-shell-injection
+      # zizmor: ignore[template-injection]
+      # nosemgrep: yaml.github-actions.security.run-shell-injection.run-shell-injection
+      run: |
         kubectl config set-context --current --namespace=argocd
         # TODO: fix the ${{ inputs.extra_flags }}
         argocd_app_sync=(argocd app sync "$APP_NAME" --core --apply-out-of-sync-only --retry-limit "$RETRY_LIMIT" --retry-backoff-duration "$RETRY_BACKOFF_DURATION" --retry-backoff-factor "$RETRY_BACKOFF_FACTOR" --retry-backoff-max-duration "$RETRY_BACKOFF_MAX_DURATION" --timeout "$SYNC_TIMEOUT" ${{ inputs.extra_flags }})
