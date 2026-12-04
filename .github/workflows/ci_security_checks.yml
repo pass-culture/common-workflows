@@ -30,6 +30,7 @@ jobs:
       - uses: jdx/mise-action@v4.3.0
         with:
           github_token: ${{ steps.github-token.outputs.token }}
+          install: false # Do not install repository dependencies
         env:
           GITHUB_TOKEN: ${{ steps.github-token.outputs.token }}
       - run: mise use -g pipx:pass-culture/passdirector@v0.10.1
