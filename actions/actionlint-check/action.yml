@@ -9,10 +9,18 @@ inputs:
     description: "Ignore the rule that triggers when actions or workflows are called but not pinned to a specific SHA. Useful if using Actions lockfiles"
     required: false
     default: "false"
+  check-names:
+    description: "Check workflow filenames (ci_, cd_, docker_, slack_, test_, and _sub_ when called) and the top-level name format. Off by default because existing repositories still have legacy names."
+    required: false
+    default: "false"
 
 runs:
   using: "composite"
   steps:
+    - name: "Check workflow names"
+      if: inputs.check-names == 'true'
+      shell: bash
+      run: bash "$GITHUB_ACTION_PATH/check-workflow-names.sh"
     - name: "Install actionlint"
       run: |
         curl -sSL -o actionlint.tar.gz "https://github.com/pass-culture/actionlint/releases/download/v${VERSION}/actionlint_${VERSION}_linux_amd64.tar.gz"
