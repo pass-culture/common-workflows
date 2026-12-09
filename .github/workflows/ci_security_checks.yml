@@ -30,12 +30,11 @@ jobs:
       - uses: jdx/mise-action@v4.3.0
         with:
           github_token: ${{ steps.github-token.outputs.token }}
-          install: false # Do not install repository dependencies
           mise_toml: |
             [tools]
-            pipx:pass-culture/passdirector@v0.10.1
-            zizmor
-            'github:pass-culture/actionlint[github_attestations=false]@0.4.0'
+            "pipx:pass-culture/passdirector" = "v0.10.1"
+            zizmor = "v1.33.1"
+            "github:pass-culture/actionlint" = { version = "0.4.0", github_attestations = false }
         env:
           GITHUB_TOKEN: ${{ steps.github-token.outputs.token }}
       - run: passdirector checks ci
