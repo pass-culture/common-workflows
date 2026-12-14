@@ -32,7 +32,7 @@ jobs:
           github_token: ${{ steps.github-token.outputs.token }}
           mise_toml: |
             [tools]
-            "pipx:pass-culture/passdirector" = "v0.10.1"
+            "pipx:pass-culture/passdirector" = "v0.10.2"
             zizmor = "v1.33.1"
             "github:pass-culture/actionlint" = { version = "0.4.0", github_attestations = false }
         env:
