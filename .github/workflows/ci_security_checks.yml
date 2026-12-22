@@ -32,9 +32,9 @@ jobs:
           github_token: ${{ steps.github-token.outputs.token }}
           mise_toml: |
             [tools]
-            "pipx:pass-culture/passdirector" = "v0.10.2"
+            "pipx:pass-culture/passdirector" = "v0.10.3"
             zizmor = "v1.33.1"
             "github:pass-culture/actionlint" = { version = "0.4.0", github_attestations = false }
         env:
           GITHUB_TOKEN: ${{ steps.github-token.outputs.token }}
-      - run: passdirector checks ci
+      - run: passdirector checks ci --format github
